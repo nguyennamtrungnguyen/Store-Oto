@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { pages } from "@/data/siteConfig";
+import { buildMetadata } from "@/lib/seo";
+import { SubpageTemplate } from "@/components/sections/SubpageTemplate";
+
+const page = pages.lop;
+
+export const metadata: Metadata = buildMetadata({
+  title: page.metaTitle,
+  description: page.metaDescription,
+  path: page.path,
+  image: {
+    src: `${page.image.base}-960.webp`,
+    width: page.image.width,
+    height: page.image.height,
+    alt: page.image.alt,
+  },
+});
+
+export default function LopOToPage() {
+  return <SubpageTemplate page={page} conditions={["moi", "cu"]} />;
+}
