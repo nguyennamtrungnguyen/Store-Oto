@@ -7,6 +7,7 @@ import { LocationSection } from "@/components/sections/LocationSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
+import { VideoSection } from "@/components/sections/VideoSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <ServicesSection />
       <ProductsSection />
       <ProcessSection />
+      <VideoSection />
       <GallerySection />
       <FaqSection faqs={homeFaqs} title="Hỏi đáp về vá lốp lưu động & mâm lốp ô tô" />
       <ContactSection showMap={false} />

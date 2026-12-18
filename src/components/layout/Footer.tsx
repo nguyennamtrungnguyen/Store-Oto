@@ -83,7 +83,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container-page border-t border-ink-200/80 pt-6 text-xs text-ink-500">
-        © {year} {siteConfig.name}. Ảnh trên website là ảnh minh họa.
+        © {year} {siteConfig.name} · {siteConfig.address.full}.
       </div>
     </footer>
   );

@@ -15,7 +15,6 @@ export function GallerySection() {
   const [hoverPaused, setHoverPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
-  const hasPlaceholder = gallery.some((img) => img.isPlaceholder);
   const isRunning = playing && !hoverPaused;
 
   const next = useCallback(() => {
@@ -51,10 +50,7 @@ export function GallerySection() {
             </h2>
           </Reveal>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {hasPlaceholder && (
-              <p className="text-xs text-ink-500">* Ảnh minh họa – đang cập nhật ảnh thực tế tại tiệm.</p>
-            )}
+          <div className="flex flex-wrap items-center justify-end gap-3">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -109,7 +105,7 @@ export function GallerySection() {
               setHoverPaused(false);
             }}
           >
-            <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-brand-50 sm:aspect-16/10">
+            <div className="relative aspect-4/4 w-full overflow-hidden rounded-xl bg-brand-100 sm:aspect-16/10">
               <AnimatePresence mode="sync" initial={false}>
                 <m.div
                   key={current.base}
@@ -119,10 +115,20 @@ export function GallerySection() {
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0"
                 >
+                  {current.width < current.height && (
+                    <Picture
+                      image={current}
+                      alt=""
+                      sizes="320px"
+                      className="pointer-events-none absolute inset-0 size-full scale-115 object-cover opacity-75 blur-xl"
+                    />
+                  )}
                   <Picture
                     image={current}
                     sizes="(min-width: 1024px) 66vw, 100vw"
-                    className="size-full object-cover"
+                    className={`relative size-full ${
+                      current.width >= current.height ? "object-cover" : "object-contain drop-shadow-md"
+                    }`}
                   />
                 </m.div>
               </AnimatePresence>

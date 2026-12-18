@@ -92,17 +92,23 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
 
             <Reveal direction="right" delay={0.08} className="lg:col-span-5">
               <figure className="surface overflow-hidden border-brand-200/80 p-2">
-                <div className="aspect-16/10 w-full overflow-hidden rounded-xl bg-brand-50 sm:aspect-4/3">
+                <div className="relative aspect-4/4 w-full overflow-hidden rounded-xl bg-brand-100 sm:aspect-4/3">
+                  <Picture
+                    image={page.image}
+                    alt=""
+                    sizes="320px"
+                    className="pointer-events-none absolute inset-0 size-full scale-115 object-cover opacity-75 blur-xl"
+                  />
                   <Picture
                     image={page.image}
                     priority
                     sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="size-full object-cover"
+                    className="relative size-full object-contain drop-shadow-md"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between gap-2 px-2 pb-1 pt-2.5 text-xs text-ink-500">
                   <span className="truncate font-medium text-ink-700">{siteConfig.address.full}</span>
-                  {page.image.isPlaceholder && <span className="shrink-0">Ảnh minh họa</span>}
+                  <span className="shrink-0 font-semibold text-brand-600">Ảnh thực tế</span>
                 </figcaption>
               </figure>
             </Reveal>

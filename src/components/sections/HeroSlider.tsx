@@ -10,28 +10,39 @@ interface HeroSlide {
   tag: string;
   caption: string;
   image: SiteImage;
+  fit: "cover" | "contain";
 }
 
 const SLIDES: HeroSlide[] = [
   {
-    tag: "Cứu hộ lốp QL14",
-    caption: "Vá lốp ô tô lưu động tận nơi quanh Cuôr Đăng & QL14",
+    tag: "Toàn cảnh tiệm QL14",
+    caption: "Cơ Sở Mâm Lốp Anh Bảy nằm ngay cạnh cây xăng KM 19, QL14, xã Cuôr Đăng",
     image: images.hero,
+    fit: "cover",
+  },
+  {
+    tag: "Bảng hiệu & xưởng",
+    caption: "Không gian làm lốp, kích thủy lực & mâm lốp sẵn hàng tại tiệm",
+    image: images.tiem,
+    fit: "contain",
+  },
+  {
+    tag: "Lốp mới nguyên tem",
+    caption: "Lốp xe con, bán tải & SUV mới sẵn nhiều kích cỡ tại tiệm",
+    image: images.lopMoi,
+    fit: "contain",
   },
   {
     tag: "Mâm ô tô Mới & Cũ",
-    caption: "Mua bán, trao đổi mâm ô tô – kiểm tra kỹ độ đảo trước khi giao",
+    caption: "Mua bán, trao đổi mâm ô tô – kiểm tra kỹ trước khi bàn giao",
     image: images.mam,
+    fit: "cover",
   },
   {
-    tag: "Lốp xe con sẵn cỡ",
-    caption: "Lốp mới yên tâm đi xa & lốp cũ còn gai tuyển chọn tiết kiệm",
+    tag: "Lốp tuyển còn gai",
+    caption: "Lốp mới đi đường dài & lốp cũ còn gai tiết kiệm làm dự phòng",
     image: images.lop,
-  },
-  {
-    tag: "Máy móc tại xưởng",
-    caption: "Ra vào lốp, cân bằng & bơm đúng áp suất tại KM 19, QL14",
-    image: images.xuong,
+    fit: "contain",
   },
 ];
 
@@ -60,7 +71,7 @@ export function HeroSlider() {
 
   return (
     <div
-      className="group relative overflow-hidden rounded-3xl border border-ink-200/90 bg-white p-2 shadow-[0_20px_50px_-15px_rgb(37_99_235/0.2)] sm:p-2.5"
+      className="group relative overflow-hidden rounded-3xl border border-white/90 bg-white/92 p-2 shadow-[0_22px_54px_-12px_rgb(15_23_42/0.24)] backdrop-blur-md sm:p-2.5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -79,23 +90,33 @@ export function HeroSlider() {
         setPaused(false);
       }}
       aria-roledescription="carousel"
-      aria-label="Hình ảnh dịch vụ nổi bật"
+      aria-label="Hình ảnh thực tế tại Cơ Sở Mâm Lốp Anh Bảy"
     >
-      <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl bg-brand-50 sm:aspect-video">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-brand-100">
         <AnimatePresence mode="sync" initial={false}>
           <m.div
             key={slide.image.base}
-            initial={{ opacity: 0, scale: 1.06 }}
+            initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
+            {slide.fit === "contain" && (
+              <Picture
+                image={slide.image}
+                alt=""
+                sizes="320px"
+                className="pointer-events-none absolute inset-0 size-full scale-115 object-cover opacity-75 blur-xl"
+              />
+            )}
             <Picture
               image={slide.image}
               priority={index === 0}
-              sizes="(min-width: 1024px) 44vw, 100vw"
-              className="size-full object-cover"
+              sizes="(min-width: 1024px) 42vw, 92vw"
+              className={`relative size-full ${
+                slide.fit === "cover" ? "object-cover" : "object-contain drop-shadow-md"
+              }`}
             />
           </m.div>
         </AnimatePresence>
@@ -112,11 +133,6 @@ export function HeroSlider() {
             <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
             {slide.tag}
           </span>
-          {slide.image.isPlaceholder && (
-            <span className="rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium text-white/90 backdrop-blur-sm">
-              Ảnh minh họa
-            </span>
-          )}
         </div>
 
         {/* Nút Trước / Tiếp theo */}
@@ -125,7 +141,7 @@ export function HeroSlider() {
             type="button"
             onClick={prev}
             aria-label="Ảnh trước"
-            className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/88 text-ink-950 shadow-md backdrop-blur-md transition hover:bg-white active:scale-95"
+            className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/92 text-ink-950 shadow-md backdrop-blur-md transition hover:bg-white active:scale-95"
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
@@ -133,13 +149,13 @@ export function HeroSlider() {
             type="button"
             onClick={next}
             aria-label="Ảnh tiếp theo"
-            className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/88 text-ink-950 shadow-md backdrop-blur-md transition hover:bg-white active:scale-95"
+            className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/92 text-ink-950 shadow-md backdrop-blur-md transition hover:bg-white active:scale-95"
           >
             <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Chú thích & chấm điều hướng */}
+        {/* Chú thích & thanh tiến trình từng slide */}
         <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-3.5 pb-3 pt-4 sm:px-4 sm:pb-3.5">
           <AnimatePresence mode="wait" initial={false}>
             <m.p
@@ -165,14 +181,14 @@ export function HeroSlider() {
                   aria-selected={active}
                   aria-label={`Xem slide ${i + 1}: ${s.tag}`}
                   onClick={() => setIndex(i)}
-                  className="group/dot flex min-h-6 flex-1 cursor-pointer items-center py-2"
+                  className="flex min-h-6 flex-1 cursor-pointer items-center py-2"
                 >
                   <span className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/30">
                     {active && (
                       <m.span
                         key={`${index}-${paused ? "p" : "r"}`}
                         initial={{ width: "0%" }}
-                        animate={{ width: paused ? "100%" : "100%" }}
+                        animate={{ width: "100%" }}
                         transition={{
                           duration: paused ? 0.2 : AUTO_INTERVAL_MS / 1000,
                           ease: "linear",

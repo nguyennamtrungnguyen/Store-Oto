@@ -93,38 +93,98 @@ export interface PageContent {
   faqs: FaqItem[];
 }
 
-/* ---------------------------------- Ảnh ---------------------------------- */
+export interface SiteVideo {
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
+}
 
-const img = (
+/* ---------------------------------- Ảnh & Video thực tế ---------------------------------- */
+
+const realImg = (
   name: string,
   alt: string,
-  widths: number[] = [480, 960],
-  width = 1200,
-  height = 900,
+  widths: number[],
+  width: number,
+  height: number,
 ): SiteImage => ({
   base: `/images/${name}`,
   widths,
   width,
   height,
   alt,
-  isPlaceholder: true,
+  isPlaceholder: false,
 });
 
 export const images = {
-  hero: img(
+  /** Ảnh toàn cảnh ngang mặt tiền Cơ Sở Mâm Lốp Anh Bảy cạnh cây xăng trên QL14 (NỀN CHÍNH HERO) */
+  hero: realImg(
     "hero",
-    "Thợ vá lốp lưu động đang sửa lốp ô tô bên lề quốc lộ lúc chiều tối, xe cứu hộ bật đèn cảnh báo",
-    [640, 1280, 1920],
-    1920,
-    1080,
+    "Toàn cảnh Cơ Sở Mâm Lốp Anh Bảy nằm cạnh cây xăng tại KM 19, QL14, xã Cuôr Đăng, Đắk Lắk",
+    [640, 1280],
+    1280,
+    960,
   ),
-  vaLop: img("va-lop", "Cận cảnh vá lốp ô tô bị thủng bằng dụng cụ cắm nút vá"),
-  mam: img("mam", "Các mâm ô tô hợp kim mới và cũ xếp trên giá trưng bày"),
-  lop: img("lop", "Chồng lốp xe con mới và lốp cũ còn gai trong xưởng"),
-  ruot: img("ruot", "Ruột (săm) ô tô cuộn gọn trên bàn làm việc"),
-  xuong: img("xuong", "Bên trong xưởng lốp với máy ra vào lốp, máy cân bằng và máy nén khí"),
-  bomHoi: img("bom-hoi", "Bơm hơi và kiểm tra áp suất lốp ô tô bằng đồng hồ đo"),
+  /** Tấm ảnh cận cảnh bảng hiệu & bên trong xưởng Cơ Sở Mâm Lốp Anh Bảy */
+  tiem: realImg(
+    "tiem-anh-bay",
+    "Bảng hiệu và không gian bên trong Cơ Sở Mâm Lốp Anh Bảy tại KM 19, QL14, xã Cuôr Đăng",
+    [480, 720],
+    720,
+    1220,
+  ),
+  vaLop: realImg(
+    "va-lop",
+    "Lốp ô tô và mâm lốp thực tế xếp tại xưởng Mâm Lốp Anh Bảy",
+    [480, 960],
+    960,
+    1280,
+  ),
+  mam: realImg(
+    "mam",
+    "Mâm sắt ô tô thực tế kiểm tra tại Cơ Sở Mâm Lốp Anh Bảy",
+    [480, 960],
+    960,
+    900,
+  ),
+  lop: realImg(
+    "lop",
+    "Lốp ô tô, lốp xe con và bán tải còn gai sẵn hàng tại tiệm Anh Bảy",
+    [480, 960],
+    960,
+    1280,
+  ),
+  lopMoi: realImg(
+    "lop-moi",
+    "Lốp ô tô mới nguyên tem nhiều kích cỡ tại tiệm Mâm Lốp Anh Bảy",
+    [480, 956],
+    956,
+    1276,
+  ),
+  ruot: realImg(
+    "ruot",
+    "Lốp dùng ruột (Tube Type) lắp trên mâm ô tô tại xưởng Anh Bảy",
+    [480, 720],
+    720,
+    1260,
+  ),
 } satisfies Record<string, SiteImage>;
+
+export const videos: SiteVideo[] = [
+  {
+    src: "/images/video/video-sua-lop.mp4",
+    poster: "/images/tiem-anh-bay-720.webp",
+    title: "Tháo lắp & sửa chữa lốp trực tiếp tại tiệm Anh Bảy",
+    description: "Cảnh thợ dùng súng hơi tháo lắp, kiểm tra lốp thực tế ngay trước mặt tiền tiệm trên Quốc lộ 14.",
+  },
+  {
+    src: "/images/video/video-lam-viec.mp4",
+    poster: "/images/va-lop-960.webp",
+    title: "Công việc làm lốp thực tế của Cơ Sở Anh Bảy",
+    description: "Hình ảnh làm việc thực tế hằng ngày phục vụ khách đi đường QL14 và khu vực xã Cuôr Đăng.",
+  },
+];
 
 /* ---------------------------------- Thông tin cơ sở ---------------------------------- */
 
@@ -268,11 +328,11 @@ export const products: Product[] = [
     image: images.mam,
   },
   {
-    name: "Lốp xe con",
-    description: "Lốp mới và lốp cũ còn gai, chọn theo đúng thông số in trên hông lốp xe bạn.",
+    name: "Lốp xe con & bán tải mới",
+    description: "Lốp mới nguyên tem và lốp còn gai, chọn theo đúng thông số in trên hông lốp xe bạn.",
     conditions: ["moi", "cu"],
     href: "/lop-o-to/",
-    image: images.lop,
+    image: images.lopMoi,
   },
   {
     name: "Ruột ô tô",
@@ -286,7 +346,7 @@ export const products: Product[] = [
     description: "Lốp cũ được kiểm tra gai, hông lốp và vết vá trước khi bán – phù hợp làm lốp dự phòng.",
     conditions: ["cu"],
     href: "/lop-o-to/",
-    image: images.xuong,
+    image: images.lop,
   },
 ];
 
@@ -311,11 +371,12 @@ export const processSteps: ProcessStep[] = [
 
 export const gallery: SiteImage[] = [
   images.hero,
-  images.vaLop,
-  images.mam,
+  images.tiem,
+  images.lopMoi,
   images.lop,
-  images.xuong,
-  images.bomHoi,
+  images.mam,
+  images.vaLop,
+  images.ruot,
 ];
 
 export const homeFaqs: FaqItem[] = [
@@ -596,7 +657,7 @@ export const pages = {
     h1: "Liên hệ Mâm Lốp Ô Tô Anh Bảy",
     intro:
       "Cần vá lốp gấp, hỏi mâm, lốp, ruột còn hàng hay muốn ghé tiệm? Chọn cách liên hệ thuận tiện nhất bên dưới. Gọi điện là cách nhanh nhất khi bạn đang kẹt giữa đường.",
-    image: images.xuong,
+    image: images.hero,
     sections: [],
     faqs: [],
   },

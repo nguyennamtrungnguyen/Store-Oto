@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   description: page.metaDescription,
   path: page.path,
   image: {
-    src: `${page.image.base}-960.webp`,
+    src: `${page.image.base}-${page.image.widths[page.image.widths.length - 1]}.webp`,
     width: page.image.width,
     height: page.image.height,
     alt: page.image.alt,
