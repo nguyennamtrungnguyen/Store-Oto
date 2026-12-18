@@ -44,7 +44,7 @@ export function FloatingContact() {
             <ContactIcon name="call" size={20} className="relative" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-100">Gọi Anh Bảy</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-100">Gọi Anh Bảy · 24/24h</span>
             <span className="text-lg tabular-nums">{call.description}</span>
           </span>
         </a>

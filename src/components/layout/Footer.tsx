@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock3, MapPin, Phone } from "lucide-react";
 import { navItems, services, siteConfig } from "@/data/siteConfig";
+import { dakLakZones } from "@/data/dakLakAreas";
 import { LogoMark } from "@/components/icons/BrandIcons";
 import { CopyPhoneButton } from "@/components/contact/CopyPhoneButton";
 
@@ -90,7 +91,24 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <div className="container-page border-t border-ink-200/80 pt-6 text-xs text-ink-500">
+      <div className="container-page border-t border-ink-200/80 pt-5">
+        <p className="text-xs font-bold uppercase tracking-wider text-ink-500">
+          Vá lốp xe lưu động gần nhất 24/24h toàn tỉnh Đắk Lắk:
+        </p>
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {dakLakZones.map((z) => (
+            <li key={z.slug}>
+              <Link
+                href={`/khu-vuc/${z.slug}/`}
+                className="inline-flex min-h-12 items-center text-xs font-semibold text-ink-600 transition hover:text-brand-600"
+              >
+                {z.shortName}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="container-page border-t border-ink-200/80 pt-5 text-xs text-ink-500">
         © {year} {siteConfig.name} · {siteConfig.address.full}.
       </div>
     </footer>

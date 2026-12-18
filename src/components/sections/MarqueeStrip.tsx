@@ -1,7 +1,8 @@
-import { CircleDot, Disc3, MapPin, PhoneCall, ShieldCheck, Wrench } from "lucide-react";
+import { CircleDot, Clock3, Disc3, MapPin, PhoneCall, ShieldCheck, Wrench } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 
 const ITEMS = [
+  { icon: Clock3, text: "Hoạt động 24/24h xuyên ngày đêm – Kể cả lễ, Tết" },
   { icon: Wrench, text: "Vá xe · Vá lốp ô tô lưu động Đắk Lắk · Buôn Ma Thuột · QL14" },
   { icon: Disc3, text: "Mua bán & trao đổi Mâm Ô Tô Mới – Cũ" },
   { icon: CircleDot, text: "Nhận sửa tất cả các loại xe: từ xe con, bán tải đến xe tải nặng, xe container" },

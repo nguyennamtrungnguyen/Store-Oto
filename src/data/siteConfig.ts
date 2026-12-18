@@ -208,9 +208,9 @@ export const siteConfig = {
   name: "Mâm Lốp Ô Tô Anh Bảy Đắk Lắk",
   shortName: "Anh Bảy",
   legalName: "Mâm Lốp Ô Tô Anh Bảy",
-  tagline: "Vá xe, vá lốp lưu động mọi dòng xe từ xe con đến xe tải, container – mua bán mâm, lốp, ruột ô tô",
+  tagline: "Hoạt động 24/24h – Vá xe, vá lốp lưu động mọi dòng xe từ xe con đến xe tải, container",
   description:
-    "Vá xe lưu động, vá lốp – vá vỏ ô tô tận nơi cho tất cả các loại xe từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, xe container tại Đắk Lắk, Buôn Ma Thuột, Cư M'gar, Buôn Hồ, Krông Búk & QL14. Gọi Anh Bảy: 0914 146 300.",
+    "Tìm vá lốp xe lưu động gần nhất tại Đắk Lắk? Cơ sở Anh Bảy trực 24/24h cả đêm, hỗ trợ tận nơi mọi xã phường, tuyến đường khắp Đắk Lắk, TP. Buôn Ma Thuột, Cư M'gar, Buôn Hồ, Krông Búk, Krông Pắc, Ea Kar, Cư Kuin & QL14, QL26, QL27 – đủ dòng xe con đến xe tải, container. Gọi 0914 146 300.",
   locale: "vi_VN",
   language: "vi",
 
@@ -242,16 +242,16 @@ export const siteConfig = {
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d650!2d108.1832176!3d12.7654304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3171fb0041ebc08b%3A0x774345cf5383f69d!2zTcOibSBs4buRcCDDtCB0w7QgQW5oIELhuqN5!5e1!3m2!1svi!2svn!4v1734440000000!5m2!1svi!2svn",
   },
 
-  /**
-   * Giờ làm việc: CHƯA CÓ THÔNG TIN.
-   * - display: dòng chữ hiển thị, ví dụ "Thứ 2 – Chủ nhật: 6:30 – 19:00".
-   * - schema: dùng cho dữ liệu có cấu trúc Google, ví dụ
-   *   [{ days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "06:30", closes: "19:00" }]
-   * Để null / [] thì web hiện "Đang cập nhật – vui lòng gọi trước".
-   */
+  /** Giờ làm việc thực tế: Mở cửa 24/24h xuyên suốt tất cả các ngày trong tuần */
   hours: {
-    display: null as string | null,
-    schema: [] as OpeningHoursSpec[],
+    display: "Mở cửa 24/24h – Tất cả các ngày trong tuần (kể cả ban đêm & ngày lễ)" as string | null,
+    schema: [
+      {
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ] as OpeningHoursSpec[],
   },
 
   links: {
@@ -311,6 +311,10 @@ export const siteConfig = {
   ] as ServiceArea[],
 
   seoKeywords: [
+    "vá lốp xe lưu động gần nhất",
+    "vá lốp xe lưu động gần đây",
+    "vá xe lưu động gần nhất Đắk Lắk",
+    "vá lốp ô tô gần nhất Buôn Ma Thuột",
     "vá xe lưu động Đắk Lắk",
     "vá xe lưu động Buôn Ma Thuột",
     "vá xe lưu động Buôn Mê Thuột",
@@ -319,10 +323,21 @@ export const siteConfig = {
     "vá vỏ xe ô tô lưu động BMT",
     "cứu hộ lốp ô tô Đắk Lắk",
     "cứu hộ lốp QL14",
+    "cứu hộ lốp QL26 Đắk Lắk",
+    "cứu hộ lốp QL27 Đắk Lắk",
     "vá lốp ô tô Cuôr Đăng",
     "vá xe lưu động Cư M'gar",
     "vá xe lưu động Buôn Hồ",
     "vá xe lưu động Krông Búk",
+    "vá xe lưu động Ea H'leo",
+    "vá xe lưu động Krông Pắc",
+    "vá xe lưu động Ea Kar",
+    "vá xe lưu động Cư Kuin",
+    "vá xe lưu động Krông Ana",
+    "vá xe lưu động Buôn Đôn",
+    "vá xe lưu động 24/24 Đắk Lắk",
+    "vá lốp lưu động 24/24 Buôn Ma Thuột",
+    "cứu hộ lốp 24/24 QL14",
     "vá xe tải lưu động Đắk Lắk",
     "vá lốp xe container QL14",
     "cứu hộ lốp xe tải Buôn Ma Thuột",
@@ -347,12 +362,12 @@ export const navItems: NavItem[] = [
 /* ---------------------------------- Trang chủ ---------------------------------- */
 
 export const hero = {
-  eyebrow: "Vá xe · Vá lốp lưu động Đắk Lắk · Buôn Ma Thuột · QL14",
+  eyebrow: "Hoạt động 24/24h · Vá xe lưu động Đắk Lắk · BMT · QL14",
   title: "Thủng lốp trên đường?",
-  highlight: "Gọi Anh Bảy",
+  highlight: "Gọi Anh Bảy 24/24",
   subtitle:
-    "Nhận sửa chữa, vá lốp lưu động tận nơi cho tất cả các loại xe: từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, đầu kéo container khắp Đắk Lắk, Buôn Ma Thuột và dọc QL14. Sẵn mâm, lốp, ruột mới & cũ tại tiệm.",
-  points: ["Làm đủ loại xe: xe nhỏ đến container", "Cứu hộ QL14 · BMT · Đắk Lắk", "Báo giá rõ trước khi làm"],
+    "Phục vụ 24/24h xuyên ngày đêm! Nhận sửa chữa, vá lốp lưu động tận nơi cho tất cả các loại xe: từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, đầu kéo container khắp Đắk Lắk, Buôn Ma Thuột và dọc QL14. Sẵn mâm, lốp, ruột mới & cũ tại tiệm.",
+  points: ["Hoạt động 24/24h cả đêm", "Làm đủ xe: xe nhỏ đến container", "Báo giá rõ trước khi làm"],
 };
 
 export const services: Service[] = [
@@ -453,6 +468,11 @@ export const gallery: SiteImage[] = [
 
 export const homeFaqs: FaqItem[] = [
   {
+    question: "Đang hư xe ở xã, phường hay tuyến đường bất kỳ tại Đắk Lắk muốn tìm vá lốp xe lưu động gần nhất thì làm sao?",
+    answer:
+      "Bạn chỉ cần bấm nút 'Định vị GPS chỗ tôi đứng' ngay trên website để lấy tọa độ chính xác, hoặc gọi trực tiếp 0914 146 300 (trực 24/24h). Anh Bảy hỗ trợ trên toàn địa phận tỉnh Đắk Lắk – từ TP. Buôn Ma Thuột, Cư M'gar, Buôn Hồ, Krông Búk đến các tuyến QL14, QL26, QL27, QL29 và các xã phường lân cận.",
+  },
+  {
     question: "Cơ sở Anh Bảy nhận sửa và vá lốp những loại xe nào?",
     answer:
       "Tiệm nhận sửa chữa, vá lốp lưu động và thay mâm – lốp – ruột cho tất cả các loại xe: từ xe nhỏ (xe con 4–7 chỗ, SUV, bán tải) đến xe lớn như xe khách, xe tải thùng, xe ben và xe đầu kéo container.",
@@ -483,10 +503,9 @@ export const homeFaqs: FaqItem[] = [
       "Thông thường vết đinh nhỏ ở mặt gai có thể vá được. Lốp rách hông, phồng hông hoặc vết cắt lớn thường không nên vá mà nên thay. Anh Bảy sẽ kiểm tra thực tế rồi tư vấn cho bạn.",
   },
   {
-    question: "Giờ làm việc của tiệm thế nào?",
-    answer: siteConfig.hours.display
-      ? `Tiệm làm việc: ${siteConfig.hours.display}. Trường hợp cần vá lốp gấp ngoài giờ, bạn cứ gọi 0914 146 300 để hỏi.`
-      : "Giờ làm việc đang được cập nhật trên website. Để chắc chắn, bạn vui lòng gọi 0914 146 300 trước khi ghé tiệm.",
+    question: "Giờ làm việc của tiệm thế nào? Ban đêm gọi có làm không?",
+    answer:
+      "Cơ sở Mâm Lốp Anh Bảy luôn hoạt động 24/24h xuyên ngày đêm, tất cả các ngày trong tuần (kể cả khuya, rạng sáng và ngày lễ). Bất cứ lúc nào xe gặp sự cố lốp trên đường, bạn cứ gọi trực tiếp 0914 146 300.",
   },
 ];
 
@@ -495,12 +514,12 @@ export const homeFaqs: FaqItem[] = [
 export const pages = {
   vaLop: {
     path: "/va-lop-luu-dong/",
-    metaTitle: "Vá lốp, vá xe lưu động Đắk Lắk & Buôn Ma Thuột – cứu hộ lốp QL14",
+    metaTitle: "Vá lốp xe lưu động gần nhất Đắk Lắk & Buôn Ma Thuột 24/24 – QL14",
     metaDescription:
-      "Xe thủng lốp tại Đắk Lắk, Buôn Ma Thuột (Buôn Mê Thuột), Cư M'gar, Buôn Hồ hay dọc QL14? Gọi Anh Bảy 0914 146 300 – vá xe, vá lốp ô tô lưu động tận nơi, thay lốp dự phòng.",
+      "Tìm vá lốp xe lưu động gần nhất tại Đắk Lắk, Buôn Ma Thuột, Cư M'gar, Buôn Hồ hay QL14, QL26, QL27? Trực 24/24h cả đêm – sửa xe con đến xe tải, container tận nơi. Gọi 0914 146 300.",
     breadcrumb: "Vá lốp lưu động",
-    eyebrow: "Vá xe · Cứu hộ lốp Đắk Lắk & QL14",
-    h1: "Vá lốp, vá xe ô tô lưu động Đắk Lắk & Buôn Ma Thuột",
+    eyebrow: "Trực 24/24h · Vá xe & Cứu hộ lốp Đắk Lắk",
+    h1: "Vá lốp, vá xe ô tô lưu động 24/24h Đắk Lắk & Buôn Ma Thuột",
     intro:
       "Thủng lốp giữa đường QL14, cửa ngõ Buôn Ma Thuột hay các tuyến huyện Cư M'gar, Buôn Hồ, Krông Búk là tình huống không ai mong muốn. Cơ sở Anh Bảy (KM 19, QL14, xã Cuôr Đăng) trang bị đầy đủ súng hơi công suất lớn, kích thủy lực và xe nén khí lưu động để vá, tháo lắp tận nơi cho tất cả các loại xe: từ xe con, bán tải, xe khách đến xe tải nặng, xe ben và xe đầu kéo container.",
     image: images.vaLop,
@@ -538,9 +557,9 @@ export const pages = {
     ],
     faqs: [
       {
-        question: "Ban đêm có gọi vá lốp lưu động được không?",
+        question: "Ban đêm hay rạng sáng có gọi vá lốp lưu động được không?",
         answer:
-          "Bạn cứ gọi 0914 146 300. Anh Bảy sẽ cho biết có thể tới được hay không tùy thời điểm và quãng đường.",
+          "Có! Cơ sở Anh Bảy hoạt động xuyên suốt 24/24h cả ngày lẫn đêm. Khi xe gặp sự cố ban đêm trên QL14, Buôn Ma Thuột hay các huyện lân cận, bạn cứ gọi ngay 0914 146 300.",
       },
       {
         question: "Lốp không ruột (không săm) có vá tại chỗ được không?",
@@ -741,12 +760,12 @@ export const pages = {
 
   vaXeDakLak: {
     path: "/va-xe-luu-dong-dak-lak/",
-    metaTitle: "Vá xe lưu động Đắk Lắk, Buôn Ma Thuột & các huyện xã lân cận",
+    metaTitle: "Vá lốp xe lưu động gần nhất Đắk Lắk 24/24 – Đủ 15 huyện thị & BMT",
     metaDescription:
-      "Dịch vụ vá xe ô tô lưu động, vá vỏ – vá lốp tận nơi tại tỉnh Đắk Lắk: TP. Buôn Ma Thuột (Buôn Mê Thuột), Cuôr Đăng, Cư M'gar, Buôn Hồ, Krông Búk, Quốc lộ 14. Gọi Anh Bảy 0914 146 300.",
+      "Tra cứu vá lốp xe lưu động gần nhất 24/24h tại mọi xã phường, tuyến đường thuộc 15 huyện thị & TP. Buôn Ma Thuột tỉnh Đắk Lắk. Sửa từ xe con đến xe tải, container. Gọi 0914 146 300.",
     breadcrumb: "Khu vực vá xe Đắk Lắk",
-    eyebrow: "Phục vụ Đắk Lắk · Buôn Ma Thuột · QL14",
-    h1: "Vá xe lưu động Đắk Lắk – Buôn Ma Thuột & các huyện xã lân cận",
+    eyebrow: "Trực 24/24h · Đắk Lắk · Buôn Ma Thuột · QL14",
+    h1: "Vá xe lưu động 24/24h Đắk Lắk – Buôn Ma Thuột & các huyện xã lân cận",
     intro:
       "Xuất phát từ Cơ Sở Mâm Lốp Anh Bảy tại KM 19, Quốc lộ 14 (xã Cuôr Đăng), Anh Bảy nhận vá xe lưu động, vá vỏ không ruột, thay ruột và thay lốp tận nơi cho tất cả các loại xe: từ xe con 4–7 chỗ, bán tải, SUV, xe khách cho đến xe tải nặng, xe ben và xe đầu kéo container dọc trục QL14, TP. Buôn Ma Thuột (Buôn Mê Thuột) cùng các huyện, thị xã lân cận trong tỉnh Đắk Lắk.",
     image: images.hero,

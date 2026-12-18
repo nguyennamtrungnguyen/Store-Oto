@@ -20,10 +20,10 @@ export function ContactSection({ showHeading = true, showMap = true }: ContactSe
         {showHeading && (
           <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.15em] text-brand-600 ring-1 ring-brand-200">
-              Liên hệ nhanh
+              Liên hệ nhanh · Mở cửa 24/24h
             </p>
             <h2 id="tieu-de-lien-he" className="mt-3 text-2xl font-extrabold tracking-tight text-ink-950 sm:text-4xl">
-              Gọi <span className="text-brand-600">Anh Bảy</span> hoặc nhắn Zalo
+              Gọi <span className="text-brand-600">Anh Bảy 24/24h</span> hoặc nhắn Zalo
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-600 sm:mt-3 sm:text-base">
               Cần vá lốp lưu động, hỏi cỡ mâm – lốp – ruột ô tô còn sẵn hay nhận chỉ đường tới tiệm ở xã Cuôr Đăng, Đắk Lắk.
@@ -74,7 +74,7 @@ export function ContactSection({ showHeading = true, showMap = true }: ContactSe
                   <Clock3 size={18} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
                   <div>
                     <dt className="font-bold text-ink-950">Giờ làm việc</dt>
-                    <dd className="mt-0.5 text-ink-600">
+                    <dd className="mt-0.5 font-semibold text-brand-700">
                       {siteConfig.hours.display ?? "[Đang cập nhật giờ làm việc – vui lòng gọi trước]"}
                     </dd>
                   </div>

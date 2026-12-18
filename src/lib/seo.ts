@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { allDakLakDistricts, type DakLakZone } from "@/data/dakLakAreas";
 import { siteConfig, videos, type FaqItem, type OpeningHoursSpec } from "@/data/siteConfig";
 
 export const absoluteUrl = (path = "/"): string =>
@@ -49,7 +50,7 @@ export function buildMetadata({
     },
     other: {
       "geo.region": "VN-33",
-      "geo.placename": "Cuôr Đăng, Buôn Ma Thuột, Đắk Lắk",
+      "geo.placename": "Đắk Lắk, Buôn Ma Thuột, Cuôr Đăng",
       "geo.position": `${siteConfig.geo.lat};${siteConfig.geo.lng}`,
       ICBM: `${siteConfig.geo.lat}, ${siteConfig.geo.lng}`,
     },
@@ -73,6 +74,15 @@ const toOpeningHours = (specs: readonly OpeningHoursSpec[]): JsonValue[] =>
 
 const buildAreaServedSchema = (): JsonValue[] => [
   {
+    "@type": "GeoCircle",
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.geo.lat,
+      longitude: siteConfig.geo.lng,
+    },
+    geoRadius: 110000,
+  },
+  {
     "@type": "AdministrativeArea",
     name: "Đắk Lắk",
     alternateName: ["Tỉnh Đắk Lắk", "Đăk Lăk", "Dak Lak"],
@@ -83,10 +93,14 @@ const buildAreaServedSchema = (): JsonValue[] => [
     alternateName: ["Buôn Mê Thuột", "TP. Buôn Ma Thuột", "BMT"],
     containedInPlace: { "@type": "AdministrativeArea", name: "Đắk Lắk" },
   },
-  ...siteConfig.serviceAreas.map((area) => ({
+  ...allDakLakDistricts.map((district) => ({
+    "@type": "AdministrativeArea",
+    name: district,
+    containedInPlace: { "@type": "AdministrativeArea", name: "Đắk Lắk" },
+  })),
+  ...["Quốc lộ 14", "Quốc lộ 26", "Quốc lộ 27", "Quốc lộ 29", "Tỉnh lộ 1", "Tỉnh lộ 8"].map((road) => ({
     "@type": "Place",
-    name: area.title,
-    description: area.places.join(", "),
+    name: `${road} (Đắk Lắk)`,
     containedInPlace: { "@type": "AdministrativeArea", name: "Đắk Lắk" },
   })),
 ];
@@ -103,8 +117,9 @@ export function tireShopSchema(): JsonLdObject {
     name: siteConfig.name,
     alternateName: [
       siteConfig.legalName,
-      "Vá Xe Lưu Động Anh Bảy Đắk Lắk",
-      "Vá Lốp Ô Tô Lưu Động Anh Bảy Buôn Ma Thuột",
+      "Vá Lốp Xe Lưu Động Gần Nhất Đắk Lắk",
+      "Vá Xe Lưu Động Anh Bảy Đắk Lắk 24/24",
+      "Vá Lốp Ô Tô Lưu Động Buôn Ma Thuột",
       "Cơ Sở Mâm Lốp Anh Bảy",
     ],
     description: siteConfig.description,
@@ -136,13 +151,13 @@ export function tireShopSchema(): JsonLdObject {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Dịch vụ vá xe lưu động & mâm lốp ô tô Đắk Lắk",
+      name: "Vá lốp xe lưu động gần nhất 24/24 toàn tỉnh Đắk Lắk",
       itemListElement: [
-        "Vá xe ô tô lưu động, vá lốp – vá vỏ xe con, xe tải, xe container lưu động Đắk Lắk & Buôn Ma Thuột",
-        "Cứu hộ lốp ô tô, xe tải nặng, đầu kéo container trên Quốc lộ 14, thay lốp tận nơi",
-        "Mua bán, trao đổi mâm ô tô mới và cũ từ xe nhỏ đến xe tải, container tại Đắk Lắk",
-        "Mua bán lốp ô tô mới và cũ: xe con, bán tải, xe khách, xe tải nặng, xe ben, container",
-        "Mua bán, thay ruột (săm) ô tô mới và cũ đủ kích cỡ",
+        "Vá lốp xe lưu động gần nhất 24/24h tại Đắk Lắk, Buôn Ma Thuột & 15 huyện thị",
+        "Vá xe ô tô lưu động, vá vỏ xe con, bán tải, xe khách, xe tải nặng, xe container tận nơi",
+        "Cứu hộ lốp ô tô 24/24 trên Quốc lộ 14, Quốc lộ 26, Quốc lộ 27, Quốc lộ 29",
+        "Mua bán, trao đổi mâm ô tô mới và cũ từ xe nhỏ đến xe tải, container",
+        "Mua bán lốp mới, lốp cũ còn gai và thay ruột (săm) ô tô đủ kích cỡ",
       ].map((name) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name },
@@ -155,6 +170,30 @@ export function tireShopSchema(): JsonLdObject {
   }
 
   return schema;
+}
+
+export function zoneServiceSchema(zone: DakLakZone): JsonLdObject {
+  const path = `/khu-vuc/${zone.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Vá lốp xe lưu động gần nhất 24/24h",
+    name: zone.h1,
+    description: zone.metaDescription,
+    url: absoluteUrl(path),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: [
+      ...zone.districts.map((d) => ({
+        "@type": "AdministrativeArea",
+        name: d,
+        containedInPlace: { "@type": "AdministrativeArea", name: "Đắk Lắk" },
+      })),
+      ...zone.communesAndWards.map((place) => ({
+        "@type": "Place",
+        name: `${place}, Đắk Lắk`,
+      })),
+    ],
+  };
 }
 
 export function videoListSchema(): JsonLdObject[] {
@@ -205,7 +244,7 @@ export function serviceSchema(name: string, description: string, path: string): 
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "Vá xe ô tô lưu động & cứu hộ lốp Đắk Lắk",
+    serviceType: "Vá lốp xe lưu động gần nhất Đắk Lắk 24/24h",
     name,
     description,
     url: absoluteUrl(path),

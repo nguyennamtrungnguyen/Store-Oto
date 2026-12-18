@@ -66,8 +66,8 @@ export function Header() {
               <span className="truncate text-[15px] font-extrabold tracking-tight text-ink-950 sm:text-base">
                 Mâm Lốp <span className="text-brand-600">Anh Bảy</span>
               </span>
-              <span className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-500 sm:text-[11px]">
-                QL14 · Đắk Lắk
+              <span className="truncate text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500 sm:text-[11px]">
+                <span className="text-brand-600">24/24H</span> · QL14 · ĐẮK LẮK
               </span>
             </span>
           </Link>

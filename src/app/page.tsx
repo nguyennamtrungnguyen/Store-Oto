@@ -14,7 +14,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: `Vá Xe, Vá Lốp Ô Tô Lưu Động Đắk Lắk & Buôn Ma Thuột | ${siteConfig.name}`,
+  title: `Vá Lốp Xe Lưu Động Gần Nhất Đắk Lắk & Buôn Ma Thuột 24/24 | ${siteConfig.shortName}`,
   description: siteConfig.description,
   path: "/",
   absoluteTitle: true,

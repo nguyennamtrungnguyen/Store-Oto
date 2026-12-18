@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { dakLakZones } from "@/data/dakLakAreas";
 import { pages } from "@/data/siteConfig";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -26,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    ...dakLakZones.map((zone) => ({
+      url: absoluteUrl(`/khu-vuc/${zone.slug}/`),
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
     {
       url: absoluteUrl(pages.mam.path),
       lastModified,
