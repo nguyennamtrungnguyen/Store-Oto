@@ -49,11 +49,11 @@ export function LocationSection() {
         </div>
 
         <div className="mt-4 grid items-center gap-5 lg:mt-10 lg:grid-cols-12 lg:gap-8">
-          <Reveal direction="left" className="lg:col-span-8">
+          <Reveal direction="left" className="min-w-0 lg:col-span-8">
             <MapEmbed />
           </Reveal>
 
-          <Reveal direction="right" delay={0.08} className="surface flex flex-col justify-between gap-5 border-brand-100 p-5 sm:p-7 lg:col-span-4">
+          <Reveal direction="right" delay={0.08} className="surface flex min-w-0 flex-col justify-between gap-5 border-brand-100 p-5 sm:p-7 lg:col-span-4">
             <div className="hidden space-y-4 lg:block">
               <div className="flex items-start gap-3.5">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white shadow-glow">

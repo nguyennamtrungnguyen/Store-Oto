@@ -39,7 +39,7 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
           />
 
           <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
-            <Reveal direction="left" className="lg:col-span-7">
+            <Reveal direction="left" className="min-w-0 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brand-700">
                   {page.eyebrow}
@@ -90,7 +90,7 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
               </div>
             </Reveal>
 
-            <Reveal direction="right" delay={0.08} className="lg:col-span-5">
+            <Reveal direction="right" delay={0.08} className="min-w-0 lg:col-span-5">
               <figure className="surface overflow-hidden border-brand-200/80 p-2">
                 <div className="relative aspect-4/4 w-full overflow-hidden rounded-xl bg-brand-100 sm:aspect-4/3">
                   <Picture
@@ -119,7 +119,7 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
       {page.sections.length > 0 && (
         <section className="border-b border-brand-100 bg-white py-11 sm:py-20">
           <div className="container-page grid gap-6 sm:gap-8 lg:grid-cols-12">
-            <div className="space-y-5 sm:space-y-8 lg:col-span-8">
+            <div className="min-w-0 space-y-5 sm:space-y-8 lg:col-span-8">
               {page.sections.map((sec, idx) => (
                 <Reveal key={sec.heading} delay={idx * 0.05}>
                   <article className="surface border-brand-100 p-5 sm:p-8">
@@ -144,7 +144,7 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
               ))}
             </div>
 
-            <aside aria-label="Liên hệ nhanh và dịch vụ khác" className="space-y-5 sm:space-y-6 lg:col-span-4">
+            <aside aria-label="Liên hệ nhanh và dịch vụ khác" className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-4">
               <Reveal direction="right" className="rounded-2xl bg-linear-to-br from-brand-600 via-brand-500 to-sky-600 p-5 text-white shadow-glow sm:p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand-100">Báo giá trước khi làm</p>
                 <h2 className="mt-2 text-lg font-extrabold text-white">Gọi hoặc gửi ảnh qua Zalo</h2>

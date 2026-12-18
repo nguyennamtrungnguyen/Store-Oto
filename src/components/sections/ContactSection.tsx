@@ -36,7 +36,7 @@ export function ContactSection({ showHeading = true, showMap = true }: ContactSe
             showMap ? "lg:grid-cols-12" : "lg:grid-cols-2"
           }`}
         >
-          <div className={showMap ? "space-y-5 lg:col-span-5" : "contents"}>
+          <div className={showMap ? "min-w-0 space-y-5 lg:col-span-5" : "contents"}>
             {/* Hộp số điện thoại nổi bật nền trắng viền xanh */}
             <Reveal direction="left" className="surface border-brand-200/80 p-5 sm:p-6">
               <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Số điện thoại trực tiếp</p>
@@ -109,7 +109,7 @@ export function ContactSection({ showHeading = true, showMap = true }: ContactSe
           </div>
 
           {showMap && (
-            <Reveal direction="right" delay={0.08} className="lg:col-span-7">
+            <Reveal direction="right" delay={0.08} className="min-w-0 lg:col-span-7">
               <MapEmbed />
             </Reveal>
           )}

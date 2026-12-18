@@ -25,14 +25,14 @@ export function HeroSection() {
         </div>
 
         <div className="container-page relative grid items-center gap-6 pb-10 pt-6 sm:gap-9 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-18">
-          <Reveal direction="left" className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/90 bg-white/88 p-5 shadow-[0_20px_50px_-12px_rgb(15_23_42/0.2)] backdrop-blur-md sm:p-8">
-              <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-brand-200 bg-brand-50/90 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-brand-700 sm:text-xs">
+          <Reveal direction="left" className="min-w-0 lg:col-span-7">
+            <div className="rounded-3xl border border-white/90 bg-white/88 p-4 shadow-[0_20px_50px_-12px_rgb(15_23_42/0.2)] backdrop-blur-md sm:p-8">
+              <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-brand-200 bg-brand-50/90 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-brand-700 sm:px-3.5 sm:text-xs sm:tracking-wider">
                 <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-75" />
                   <span className="relative inline-flex size-2.5 rounded-full bg-brand-600" />
                 </span>
-                <span className="truncate">{hero.eyebrow}</span>
+                <span className="leading-snug">{hero.eyebrow}</span>
               </p>
 
               <h1 className="mt-4 text-[1.95rem] font-black leading-[1.14] tracking-tight text-ink-950 sm:mt-5 sm:text-5xl lg:text-[3.35rem]">
@@ -104,7 +104,7 @@ export function HeroSection() {
             </div>
           </Reveal>
 
-          <Reveal direction="right" delay={0.08} className="lg:col-span-5">
+          <Reveal direction="right" delay={0.08} className="min-w-0 lg:col-span-5">
             <HeroSlider />
           </Reveal>
         </div>

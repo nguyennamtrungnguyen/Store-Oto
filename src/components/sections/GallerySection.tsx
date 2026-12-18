@@ -88,7 +88,7 @@ export function GallerySection() {
         >
           {/* Khung ảnh chính tự động trượt */}
           <div
-            className="surface overflow-hidden border-brand-200/80 p-2 sm:p-3 lg:col-span-8"
+            className="surface min-w-0 overflow-hidden border-brand-200/80 p-2 sm:p-3 lg:col-span-8"
             onTouchStart={(e) => {
               setHoverPaused(true);
               touchStartX.current = e.touches[0]?.clientX ?? null;

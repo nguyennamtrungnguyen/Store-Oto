@@ -55,12 +55,14 @@ export function CopyPhoneButton({ className = "", variant = "full" }: CopyPhoneB
   };
 
   const label = status === "copied" ? "Đã sao chép" : status === "error" ? "Không sao chép được" : "Sao chép số";
+  // Tránh xung đột CSS với lớp `hidden` ở breakpoint gốc của Tailwind v4
+  const displayClass = /\bhidden\b/.test(className) ? "" : "inline-flex";
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-4 text-sm font-bold text-ink-800 shadow-2xs transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 active:scale-95 ${className}`}
+      className={`${displayClass} min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-4 text-sm font-bold text-ink-800 shadow-2xs transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 active:scale-95 ${className}`}
       aria-label={variant === "icon" ? `Sao chép số điện thoại ${siteConfig.phone.display}` : undefined}
     >
       {status === "copied" ? (
