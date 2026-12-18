@@ -4,7 +4,8 @@ import { ExternalLink, Globe, Map as MapIcon, MapPinned, Navigation } from "luci
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/siteConfig";
 
-const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY ?? "";
+const RAW_MAPS_KEY = (process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY ?? "").trim().replace(/^["']|["']$/g, "");
+const MAPS_KEY = /^AIza[0-9A-Za-z_-]{35}$/.test(RAW_MAPS_KEY) ? RAW_MAPS_KEY : "";
 
 type MapMode = "satellite" | "roadmap";
 
