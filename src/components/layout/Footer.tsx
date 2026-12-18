@@ -51,6 +51,14 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/va-xe-luu-dong-dak-lak/"
+                className="inline-flex min-h-12 items-center text-sm font-medium text-ink-600 transition hover:text-brand-600"
+              >
+                Vá xe lưu động Đắk Lắk &amp; BMT
+              </Link>
+            </li>
           </ul>
         </nav>
 

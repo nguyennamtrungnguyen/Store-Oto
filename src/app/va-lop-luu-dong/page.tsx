@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { pages } from "@/data/siteConfig";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, videoListSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SubpageTemplate } from "@/components/sections/SubpageTemplate";
+import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { VideoSection } from "@/components/sections/VideoSection";
 
 const page = pages.vaLop;
@@ -21,7 +23,9 @@ export const metadata: Metadata = buildMetadata({
 export default function VaLopLuuDongPage() {
   return (
     <>
+      <JsonLd data={videoListSchema()} />
       <SubpageTemplate page={page} />
+      <ServiceAreaSection />
       <VideoSection />
     </>
   );

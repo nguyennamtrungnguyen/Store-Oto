@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { homeFaqs, siteConfig } from "@/data/siteConfig";
-import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata, videoListSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ServiceAreaSection } from "@/components/sections/ServiceAreaSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { VideoSection } from "@/components/sections/VideoSection";
@@ -13,7 +14,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: `${siteConfig.name} – Vá lốp lưu động QL14, mâm lốp mới & cũ`,
+  title: `Vá Xe, Vá Lốp Ô Tô Lưu Động Đắk Lắk & Buôn Ma Thuột | ${siteConfig.name}`,
   description: siteConfig.description,
   path: "/",
   absoluteTitle: true,
@@ -23,14 +24,16 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Trang chủ", path: "/" }])} />
+      <JsonLd data={videoListSchema()} />
       <HeroSection />
       <LocationSection />
       <ServicesSection />
+      <ServiceAreaSection />
       <ProductsSection />
       <ProcessSection />
       <VideoSection />
       <GallerySection />
-      <FaqSection faqs={homeFaqs} title="Hỏi đáp về vá lốp lưu động & mâm lốp ô tô" />
+      <FaqSection faqs={homeFaqs} title="Hỏi đáp về vá xe lưu động Đắk Lắk, Buôn Ma Thuột & mâm lốp ô tô" />
       <ContactSection showMap={false} />
     </>
   );

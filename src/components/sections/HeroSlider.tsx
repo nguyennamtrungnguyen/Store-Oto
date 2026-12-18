@@ -28,7 +28,7 @@ const SLIDES: HeroSlide[] = [
   },
   {
     tag: "Lốp mới nguyên tem",
-    caption: "Lốp xe con, bán tải & SUV mới sẵn nhiều kích cỡ tại tiệm",
+    caption: "Đầy đủ lốp từ xe con, bán tải đến lốp xe tải nặng & đầu kéo container",
     image: images.lopMoi,
     fit: "contain",
   },

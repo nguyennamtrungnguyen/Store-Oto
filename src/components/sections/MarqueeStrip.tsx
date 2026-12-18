@@ -2,9 +2,9 @@ import { CircleDot, Disc3, MapPin, PhoneCall, ShieldCheck, Wrench } from "lucide
 import { siteConfig } from "@/data/siteConfig";
 
 const ITEMS = [
-  { icon: Wrench, text: "Vá lốp ô tô lưu động tận nơi trên QL14" },
+  { icon: Wrench, text: "Vá xe · Vá lốp ô tô lưu động Đắk Lắk · Buôn Ma Thuột · QL14" },
   { icon: Disc3, text: "Mua bán & trao đổi Mâm Ô Tô Mới – Cũ" },
-  { icon: CircleDot, text: "Lốp xe con, Ruột ô tô nhiều kích cỡ" },
+  { icon: CircleDot, text: "Nhận sửa tất cả các loại xe: từ xe con, bán tải đến xe tải nặng, xe container" },
   { icon: ShieldCheck, text: "Thống nhất chi phí rõ ràng trước khi làm" },
   { icon: MapPin, text: siteConfig.address.full },
   { icon: PhoneCall, text: `Gọi Anh Bảy: ${siteConfig.phone.display}` },

@@ -38,7 +38,7 @@ export function ServicesSection() {
             Vá lốp tận nơi &amp; <span className="text-brand-600">mâm lốp ô tô</span> tại Cuôr Đăng
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-ink-600 sm:mt-3 sm:text-base">
-            Tập trung đúng việc nhà nghề: xử lý sự cố lốp trên đường QL14 và cung cấp mâm, lốp, ruột ô tô cho xe con, xe gia đình.
+            Nhận sửa chữa, vá lốp lưu động và cung cấp mâm, lốp, ruột cho <strong>tất cả các loại xe</strong>: từ xe con, xe du lịch, bán tải, xe khách đến xe tải nặng, xe ben và xe đầu kéo container.
           </p>
         </Reveal>
 

@@ -185,6 +185,17 @@ export function SubpageTemplate({ page, conditions }: SubpageTemplateProps) {
                       </Link>
                     </li>
                   ))}
+                  {page.path !== "/va-xe-luu-dong-dak-lak/" && (
+                    <li>
+                      <Link
+                        href="/va-xe-luu-dong-dak-lak/"
+                        className="flex min-h-12 items-center justify-between gap-2 text-sm font-bold text-ink-700 transition hover:text-brand-600"
+                      >
+                        <span>Khu vực vá xe Đắk Lắk &amp; BMT</span>
+                        <ArrowRight size={16} className="text-brand-500" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  )}
                   <li>
                     <Link
                       href="/lien-he/"

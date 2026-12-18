@@ -100,6 +100,13 @@ export interface SiteVideo {
   description: string;
 }
 
+export interface ServiceArea {
+  title: string;
+  badge: string;
+  summary: string;
+  places: string[];
+}
+
 /* ---------------------------------- Ảnh & Video thực tế ---------------------------------- */
 
 const realImg = (
@@ -197,13 +204,13 @@ export const siteConfig = {
    * Tên miền chính thức (KHÔNG có dấu / ở cuối).
    * Đặt biến môi trường NEXT_PUBLIC_SITE_URL khi build, ví dụ https://mamlopanhbay.vn
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://valopotoanhbay.vercel.app").replace(/\/$/, ""),
   name: "Mâm Lốp Ô Tô Anh Bảy Đắk Lắk",
   shortName: "Anh Bảy",
   legalName: "Mâm Lốp Ô Tô Anh Bảy",
-  tagline: "Vá lốp lưu động – mua bán, trao đổi mâm, lốp, ruột ô tô",
+  tagline: "Vá xe, vá lốp lưu động mọi dòng xe từ xe con đến xe tải, container – mua bán mâm, lốp, ruột ô tô",
   description:
-    "Vá lốp ô tô lưu động trên QL14 và khu vực Cuôr Đăng, Đắk Lắk. Mua bán, trao đổi mâm, lốp, ruột ô tô mới và cũ, lốp xe con. Gọi Anh Bảy: 0914 146 300.",
+    "Vá xe lưu động, vá lốp – vá vỏ ô tô tận nơi cho tất cả các loại xe từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, xe container tại Đắk Lắk, Buôn Ma Thuột, Cư M'gar, Buôn Hồ, Krông Búk & QL14. Gọi Anh Bảy: 0914 146 300.",
   locale: "vi_VN",
   language: "vi",
 
@@ -261,8 +268,67 @@ export const siteConfig = {
       "https://www.google.com/maps/place/M%C3%A2m+l%E1%BB%91p+%C3%B4+t%C3%B4+Anh+B%E1%BA%A3y/@12.7645,108.1832176,160a,35y,0h,45t/data=!3m1!1e3!4m6!3m5!1s0x3171fb0041ebc08b:0x774345cf5383f69d!8m2!3d12.7654304!4d108.1832176!16s%2Fg%2F11ntfjx95n?hl=vi",
   },
 
-  /** Khu vực phục vụ – chỉ mô tả địa danh, không cam kết bán kính hay thời gian */
-  areaServed: ["Xã Cuôr Đăng", "Quốc lộ 14", "Tỉnh Đắk Lắk"],
+  /** Khu vực phục vụ vá xe – vá lốp lưu động toàn tỉnh Đắk Lắk (mô tả thực tế, không bịa thời gian cam kết) */
+  areaServed: [
+    "Tỉnh Đắk Lắk",
+    "TP. Buôn Ma Thuột (Buôn Mê Thuột)",
+    "Xã Cuôr Đăng",
+    "Quốc lộ 14 (Đường Hồ Chí Minh)",
+    "Cư M'gar",
+    "Thị xã Buôn Hồ",
+    "Krông Búk",
+  ],
+
+  serviceAreas: [
+    {
+      title: "Quốc lộ 14 & Xã Cuôr Đăng",
+      badge: "Tâm điểm cơ sở KM 19",
+      summary:
+        "Điểm xuất phát ngay KM 19 QL14 (cạnh cây xăng xã Cuôr Đăng), hỗ trợ nhanh dọc trục đường Hồ Chí Minh – QL14.",
+      places: ["KM 19 QL14", "Xã Cuôr Đăng", "Ea Drơng", "KCN Phú Xuân", "Đèo Hà Lan"],
+    },
+    {
+      title: "TP. Buôn Ma Thuột (Buôn Mê Thuột)",
+      badge: "Hướng Nam QL14 · BMT",
+      summary:
+        "Phục vụ vá xe, vá vỏ – vá lốp ô tô lưu động khu vực cửa ngõ Bắc Buôn Ma Thuột, đường tránh và các phường xã lân cận.",
+      places: ["KCN Tân An", "Tân An", "Tân Hòa", "Ea Tam", "Đường tránh BMT", "Hòa Thuận", "Nội – ngoại thành BMT"],
+    },
+    {
+      title: "Khu vực Cư M'gar & các xã",
+      badge: "Khu vực lân cận sát tiệm",
+      summary:
+        "Hỗ trợ tận nơi tất cả các loại xe từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, container trên đường liên xã, đường rẫy và quốc lộ.",
+      places: ["Quảng Phú", "Ea Pok", "Cư Suê", "Ea H'đing", "Ea Kpam", "Cư Dliê M'nông"],
+    },
+    {
+      title: "Buôn Hồ, Krông Búk & huyện lân cận",
+      badge: "Hướng Bắc QL14 & liên huyện",
+      summary:
+        "Nhận cứu hộ lốp dọc QL14 hướng đi Buôn Hồ – Krông Búk và kết nối các huyện lân cận trong tỉnh Đắk Lắk (gọi để xác nhận quãng đường).",
+      places: ["Thị xã Buôn Hồ", "Đạt Hiếu", "Chư Kpô", "Pơng Drang", "Krông Búk", "Krông Pắc · Krông Ana · Cư Kuin"],
+    },
+  ] as ServiceArea[],
+
+  seoKeywords: [
+    "vá xe lưu động Đắk Lắk",
+    "vá xe lưu động Buôn Ma Thuột",
+    "vá xe lưu động Buôn Mê Thuột",
+    "vá lốp lưu động Đắk Lắk",
+    "vá lốp ô tô lưu động Buôn Ma Thuột",
+    "vá vỏ xe ô tô lưu động BMT",
+    "cứu hộ lốp ô tô Đắk Lắk",
+    "cứu hộ lốp QL14",
+    "vá lốp ô tô Cuôr Đăng",
+    "vá xe lưu động Cư M'gar",
+    "vá xe lưu động Buôn Hồ",
+    "vá xe lưu động Krông Búk",
+    "vá xe tải lưu động Đắk Lắk",
+    "vá lốp xe container QL14",
+    "cứu hộ lốp xe tải Buôn Ma Thuột",
+    "mâm lốp ô tô cũ Đắk Lắk",
+    "Mâm Lốp Ô Tô Anh Bảy",
+  ],
 
   ogImage: { src: "/og.jpg", width: 1200, height: 630, alt: "Mâm Lốp Ô Tô Anh Bảy – vá lốp lưu động Đắk Lắk" },
 } as const;
@@ -281,12 +347,12 @@ export const navItems: NavItem[] = [
 /* ---------------------------------- Trang chủ ---------------------------------- */
 
 export const hero = {
-  eyebrow: "Vá lốp lưu động · QL14 · Cuôr Đăng, Đắk Lắk",
+  eyebrow: "Vá xe · Vá lốp lưu động Đắk Lắk · Buôn Ma Thuột · QL14",
   title: "Thủng lốp trên đường?",
   highlight: "Gọi Anh Bảy",
   subtitle:
-    "Báo vị trí qua điện thoại hoặc Zalo, Anh Bảy mang đồ nghề tới tận nơi vá lốp, thay lốp dự phòng. Ở tiệm có sẵn mâm, lốp, ruột ô tô mới và cũ để mua bán, trao đổi.",
-  points: ["Đến tận nơi trên QL14", "Mâm – lốp – ruột mới & cũ", "Hỏi giá trước khi làm"],
+    "Nhận sửa chữa, vá lốp lưu động tận nơi cho tất cả các loại xe: từ xe con, bán tải, xe khách đến xe tải nặng, xe ben, đầu kéo container khắp Đắk Lắk, Buôn Ma Thuột và dọc QL14. Sẵn mâm, lốp, ruột mới & cũ tại tiệm.",
+  points: ["Làm đủ loại xe: xe nhỏ đến container", "Cứu hộ QL14 · BMT · Đắk Lắk", "Báo giá rõ trước khi làm"],
 };
 
 export const services: Service[] = [
@@ -295,7 +361,7 @@ export const services: Service[] = [
     href: "/va-lop-luu-dong/",
     title: "Vá lốp lưu động",
     short:
-      "Xe thủng lốp giữa đường, trong rẫy hay trước nhà – gọi một cuộc, Anh Bảy tới vá hoặc thay lốp dự phòng giúp bạn.",
+      "Xe thủng lốp giữa đường, trong rẫy hay quốc lộ – nhận vá, tháo lắp tận nơi cho mọi loại xe từ xe con, bán tải đến xe tải nặng, xe container.",
     icon: "wrench",
     image: images.vaLop,
   },
@@ -303,23 +369,23 @@ export const services: Service[] = [
     slug: "mam-o-to",
     href: "/mam-o-to/",
     title: "Mâm ô tô mới & cũ",
-    short: "Mua bán, trao đổi mâm ô tô. Mang mâm cũ tới đổi hoặc nhắn thông số để Anh Bảy tìm mâm phù hợp.",
+    short: "Mua bán, trao đổi mâm ô tô đủ kích cỡ cho xe nhỏ, xe du lịch đến xe tải lớn, xe ben, đầu kéo container.",
     icon: "disc",
     image: images.mam,
   },
   {
     slug: "lop-o-to",
     href: "/lop-o-to/",
-    title: "Lốp ô tô, lốp xe con",
-    short: "Lốp mới và lốp cũ còn gai cho xe con, xe gia đình. Kiểm tra lốp cũ kỹ trước khi giao.",
+    title: "Lốp xe nhỏ đến container",
+    short: "Lốp mới nguyên tem và lốp cũ còn gai cho tất cả các dòng xe: xe con, bán tải, xe khách, xe tải nặng và container.",
     icon: "circle",
     image: images.lop,
   },
   {
     slug: "ruot-o-to",
     href: "/ruot-o-to/",
-    title: "Ruột ô tô",
-    short: "Ruột (săm) ô tô mới và cũ cho xe dùng lốp có ruột. Nhận thay ruột tại tiệm hoặc tại chỗ.",
+    title: "Ruột ô tô đủ cỡ",
+    short: "Ruột (săm) ô tô mới và cũ đủ kích cỡ cho xe tải, xe ben, xe khách, container và xe chạy rẫy. Nhận thay tận nơi.",
     icon: "repeat",
     image: images.ruot,
   },
@@ -327,29 +393,29 @@ export const services: Service[] = [
 
 export const products: Product[] = [
   {
-    name: "Mâm ô tô",
-    description: "Mâm cho xe con và xe gia đình, có hàng mới và hàng cũ. Nhận mua lại, trao đổi mâm cũ.",
+    name: "Mâm ô tô (xe nhỏ – xe tải – container)",
+    description: "Mâm mới và mâm cũ đủ cỡ cho xe con, bán tải, xe tải lớn đến đầu kéo container. Nhận mua lại, trao đổi mâm cũ.",
     conditions: ["moi", "cu"],
     href: "/mam-o-to/",
     image: images.mam,
   },
   {
-    name: "Lốp xe con & bán tải mới",
-    description: "Lốp mới nguyên tem và lốp còn gai, chọn theo đúng thông số in trên hông lốp xe bạn.",
+    name: "Lốp ô tô mới đủ dòng xe",
+    description: "Lốp mới nguyên tem từ xe con 4–7 chỗ, bán tải đến lốp bố thép chịu tải cho xe tải nặng, xe khách, container.",
     conditions: ["moi", "cu"],
     href: "/lop-o-to/",
     image: images.lopMoi,
   },
   {
-    name: "Ruột ô tô",
-    description: "Ruột (săm) nhiều cỡ cho xe dùng lốp có ruột, có hàng mới và hàng cũ.",
+    name: "Ruột ô tô đủ kích cỡ",
+    description: "Ruột (săm) mới và cũ cho xe tải, xe ben, container và các dòng xe dùng lốp có ruột.",
     conditions: ["moi", "cu"],
     href: "/ruot-o-to/",
     image: images.ruot,
   },
   {
     name: "Lốp ô tô đã qua sử dụng",
-    description: "Lốp cũ được kiểm tra gai, hông lốp và vết vá trước khi bán – phù hợp làm lốp dự phòng.",
+    description: "Lốp cũ kiểm tra kỹ mặt gai và hông lốp cho cả xe con lẫn xe tải lớn, container – tiết kiệm chi phí.",
     conditions: ["cu"],
     href: "/lop-o-to/",
     image: images.lop,
@@ -387,14 +453,19 @@ export const gallery: SiteImage[] = [
 
 export const homeFaqs: FaqItem[] = [
   {
+    question: "Cơ sở Anh Bảy nhận sửa và vá lốp những loại xe nào?",
+    answer:
+      "Tiệm nhận sửa chữa, vá lốp lưu động và thay mâm – lốp – ruột cho tất cả các loại xe: từ xe nhỏ (xe con 4–7 chỗ, SUV, bán tải) đến xe lớn như xe khách, xe tải thùng, xe ben và xe đầu kéo container.",
+  },
+  {
     question: "Anh Bảy có đến tận nơi khi xe bị thủng lốp trên QL14 không?",
     answer:
       "Có. Đây là dịch vụ vá lốp lưu động: bạn gọi 0914 146 300 hoặc gửi vị trí qua Zalo, Anh Bảy sẽ xác nhận quãng đường, thời gian dự kiến và chi phí trước khi xuất phát.",
   },
   {
-    question: "Phạm vi vá lốp lưu động đến đâu?",
+    question: "Phạm vi vá xe, vá lốp lưu động của Anh Bảy ở Đắk Lắk gồm những đâu?",
     answer:
-      "Tiệm ở KM 19, QL14, xã Cuôr Đăng. Phạm vi phục vụ tùy khoảng cách và thời điểm bạn gọi, vì vậy hãy gọi trực tiếp để Anh Bảy xác nhận có tới được hay không.",
+      "Cơ sở đặt tại KM 19, QL14, xã Cuôr Đăng. Anh Bảy nhận vá xe, vá vỏ – vá lốp ô tô lưu động dọc Quốc lộ 14, khu vực TP. Buôn Ma Thuột (Buôn Mê Thuột), Cư M'gar (Quảng Phú, Ea Drơng, Phú Xuân...), Thị xã Buôn Hồ, Krông Búk và các xã lân cận trong tỉnh Đắk Lắk tùy khoảng cách và thời điểm gọi. Bạn gọi 0914 146 300 để Anh Bảy xác nhận ngay.",
   },
   {
     question: "Vá lốp, thay lốp giá bao nhiêu?",
@@ -424,14 +495,14 @@ export const homeFaqs: FaqItem[] = [
 export const pages = {
   vaLop: {
     path: "/va-lop-luu-dong/",
-    metaTitle: "Vá lốp lưu động Đắk Lắk – cứu hộ lốp QL14",
+    metaTitle: "Vá lốp, vá xe lưu động Đắk Lắk & Buôn Ma Thuột – cứu hộ lốp QL14",
     metaDescription:
-      "Xe thủng lốp trên QL14 hay quanh Cuôr Đăng? Gọi Anh Bảy 0914 146 300 – vá lốp ô tô lưu động tận nơi, thay lốp dự phòng, bơm và kiểm tra áp suất.",
+      "Xe thủng lốp tại Đắk Lắk, Buôn Ma Thuột (Buôn Mê Thuột), Cư M'gar, Buôn Hồ hay dọc QL14? Gọi Anh Bảy 0914 146 300 – vá xe, vá lốp ô tô lưu động tận nơi, thay lốp dự phòng.",
     breadcrumb: "Vá lốp lưu động",
-    eyebrow: "Cứu hộ lốp QL14",
-    h1: "Vá lốp lưu động Đắk Lắk – có mặt khi bạn kẹt giữa đường",
+    eyebrow: "Vá xe · Cứu hộ lốp Đắk Lắk & QL14",
+    h1: "Vá lốp, vá xe ô tô lưu động Đắk Lắk & Buôn Ma Thuột",
     intro:
-      "Thủng lốp giữa đoạn đường vắng trên QL14 là chuyện không ai muốn. Thay vì cố chạy tiếp làm hỏng lốp và mâm, hãy dừng xe an toàn và gọi Anh Bảy. Tiệm ở KM 19, xã Cuôr Đăng, nhận vá lốp ô tô lưu động cho xe con và xe gia đình.",
+      "Thủng lốp giữa đường QL14, cửa ngõ Buôn Ma Thuột hay các tuyến huyện Cư M'gar, Buôn Hồ, Krông Búk là tình huống không ai mong muốn. Cơ sở Anh Bảy (KM 19, QL14, xã Cuôr Đăng) trang bị đầy đủ súng hơi công suất lớn, kích thủy lực và xe nén khí lưu động để vá, tháo lắp tận nơi cho tất cả các loại xe: từ xe con, bán tải, xe khách đến xe tải nặng, xe ben và xe đầu kéo container.",
     image: images.vaLop,
     sections: [
       {
@@ -542,14 +613,14 @@ export const pages = {
 
   lop: {
     path: "/lop-o-to/",
-    metaTitle: "Lốp ô tô, lốp xe con mới và cũ – Cuôr Đăng, Đắk Lắk",
+    metaTitle: "Lốp ô tô mới và cũ Đắk Lắk – từ xe con đến xe tải, container",
     metaDescription:
-      "Lốp xe con mới và lốp cũ còn gai tại KM 19 QL14, Cuôr Đăng. Thay lốp, ra vào lốp, mua bán trao đổi lốp ô tô. Hỏi giá Anh Bảy: 0914 146 300.",
+      "Cung cấp lốp ô tô mới và lốp cũ còn gai cho mọi dòng xe từ xe con, bán tải, xe khách đến xe tải nặng, xe container tại KM 19 QL14, Cuôr Đăng. Gọi Anh Bảy: 0914 146 300.",
     breadcrumb: "Lốp ô tô",
-    eyebrow: "Lốp mới & lốp cũ",
-    h1: "Lốp ô tô và lốp xe con mới, cũ ở Cuôr Đăng",
+    eyebrow: "Đủ cỡ lốp: xe nhỏ đến container",
+    h1: "Lốp ô tô mới & cũ – đủ cỡ từ xe con đến xe tải, container",
     intro:
-      "Từ lốp mới cho người muốn yên tâm chạy đường dài đến lốp cũ còn gai làm lốp dự phòng tiết kiệm – tiệm Anh Bảy có cả hai. Bạn chỉ cần đọc dãy số trên hông lốp, gọi hoặc nhắn Zalo để kiểm tra hàng.",
+      "Từ lốp xe du lịch 4–7 chỗ, bán tải cho đến lốp bố thép chịu tải lớn cho xe khách, xe tải thùng, xe ben và đầu kéo container – tiệm Anh Bảy có cả hàng mới nguyên tem lẫn lốp cũ còn gai tuyển kỹ. Bạn chỉ cần đọc thông số in trên hông lốp (như 185/65R15, 265/60R18 hay 11.00R20, 12R22.5) để kiểm tra hàng ngay.",
     image: images.lop,
     sections: [
       {
@@ -611,7 +682,7 @@ export const pages = {
     eyebrow: "Ruột (săm) ô tô",
     h1: "Ruột ô tô mới và cũ – thay ruột nhanh gọn",
     intro:
-      "Nhiều xe tải nhẹ, xe bán tải đời cũ và xe chạy đường rẫy vẫn dùng lốp có ruột. Khi ruột bị thủng nhiều lần hoặc mục, thay ruột mới là cách xử lý gọn và tiết kiệm. Tiệm Anh Bảy có ruột ô tô mới và cũ, nhận thay tại tiệm hoặc tại chỗ.",
+      "Nhiều dòng xe tải nặng, xe ben, xe đầu kéo container, xe khách và xe chạy đường rẫy sử dụng lốp có ruột (Tube Type). Khi ruột bị thủng nhiều lần hoặc mục, thay ruột đúng cỡ là cách xử lý an toàn và tiết kiệm. Tiệm Anh Bảy có sẵn ruột ô tô mới và cũ đủ kích cỡ từ xe nhỏ đến xe tải lớn, nhận thay tại tiệm hoặc tận nơi.",
     image: images.ruot,
     sections: [
       {
@@ -655,16 +726,78 @@ export const pages = {
 
   lienHe: {
     path: "/lien-he/",
-    metaTitle: "Liên hệ Anh Bảy – vá lốp, mâm lốp ô tô Cuôr Đăng",
+    metaTitle: "Liên hệ Anh Bảy – vá xe lưu động, mâm lốp ô tô Đắk Lắk",
     metaDescription:
-      "Gọi 0914 146 300, nhắn Zalo hoặc chỉ đường tới tiệm Mâm Lốp Ô Tô Anh Bảy tại KM 19, QL14, xã Cuôr Đăng, Đắk Lắk.",
+      "Gọi 0914 146 300, nhắn Zalo hoặc chỉ đường tới Cơ Sở Mâm Lốp Ô Tô Anh Bảy tại KM 19, QL14, xã Cuôr Đăng, Đắk Lắk (phục vụ Buôn Ma Thuột & các huyện lân cận).",
     breadcrumb: "Liên hệ",
     eyebrow: "Liên hệ",
-    h1: "Liên hệ Mâm Lốp Ô Tô Anh Bảy",
+    h1: "Liên hệ Mâm Lốp Ô Tô Anh Bảy Đắk Lắk",
     intro:
-      "Cần vá lốp gấp, hỏi mâm, lốp, ruột còn hàng hay muốn ghé tiệm? Chọn cách liên hệ thuận tiện nhất bên dưới. Gọi điện là cách nhanh nhất khi bạn đang kẹt giữa đường.",
+      "Cần gọi vá xe – vá lốp lưu động gấp tại Đắk Lắk, Buôn Ma Thuột, hỏi mâm, lốp, ruột còn hàng hay muốn ghé tiệm? Chọn cách liên hệ thuận tiện nhất bên dưới. Gọi điện trực tiếp là cách nhanh nhất khi bạn đang kẹt giữa đường.",
     image: images.hero,
     sections: [],
     faqs: [],
+  },
+
+  vaXeDakLak: {
+    path: "/va-xe-luu-dong-dak-lak/",
+    metaTitle: "Vá xe lưu động Đắk Lắk, Buôn Ma Thuột & các huyện xã lân cận",
+    metaDescription:
+      "Dịch vụ vá xe ô tô lưu động, vá vỏ – vá lốp tận nơi tại tỉnh Đắk Lắk: TP. Buôn Ma Thuột (Buôn Mê Thuột), Cuôr Đăng, Cư M'gar, Buôn Hồ, Krông Búk, Quốc lộ 14. Gọi Anh Bảy 0914 146 300.",
+    breadcrumb: "Khu vực vá xe Đắk Lắk",
+    eyebrow: "Phục vụ Đắk Lắk · Buôn Ma Thuột · QL14",
+    h1: "Vá xe lưu động Đắk Lắk – Buôn Ma Thuột & các huyện xã lân cận",
+    intro:
+      "Xuất phát từ Cơ Sở Mâm Lốp Anh Bảy tại KM 19, Quốc lộ 14 (xã Cuôr Đăng), Anh Bảy nhận vá xe lưu động, vá vỏ không ruột, thay ruột và thay lốp tận nơi cho tất cả các loại xe: từ xe con 4–7 chỗ, bán tải, SUV, xe khách cho đến xe tải nặng, xe ben và xe đầu kéo container dọc trục QL14, TP. Buôn Ma Thuột (Buôn Mê Thuột) cùng các huyện, thị xã lân cận trong tỉnh Đắk Lắk.",
+    image: images.hero,
+    sections: [
+      {
+        heading: "Các tuyến đường & huyện xã hỗ trợ vá xe lưu động tại Đắk Lắk",
+        paragraphs: [
+          "Nhờ vị trí nằm ngay mặt tiền Quốc lộ 14 (đường Hồ Chí Minh) đoạn KM 19 xã Cuôr Đăng – điểm giao kết nối giữa TP. Buôn Ma Thuột ở phía Nam và Thị xã Buôn Hồ, Krông Búk ở phía Bắc – xe đồ nghề của Anh Bảy thuận tiện di chuyển hỗ trợ các khu vực:",
+        ],
+        bullets: [
+          "TP. Buôn Ma Thuột (Buôn Mê Thuột / BMT): cửa ngõ phía Bắc BMT, KCN Tân An, phường Tân An, Tân Hòa, Ea Tam, Hòa Thuận, tuyến đường tránh Buôn Ma Thuột và khu vực nội – ngoại thành.",
+          "Khu vực Cư M'gar & xã Cuôr Đăng: toàn tuyến QL14 qua Cuôr Đăng, Ea Drơng, KCN Phú Xuân, thị trấn Quảng Phú, Ea Pok, Cư Suê, Ea H'đing, Ea Kpam.",
+          "Thị xã Buôn Hồ & huyện Krông Búk: đèo Hà Lan, phường Đạt Hiếu, An Bình, An Lạc (Buôn Hồ), xã Chư Kpô, Pơng Drang, Cư Né.",
+          "Các tuyến liên huyện lân cận trong tỉnh Đắk Lắk (Krông Pắc, Krông Ana, Cư Kuin, QL26, QL27): vui lòng gọi trực tiếp 0914 146 300 để Anh Bảy kiểm tra khoảng cách thực tế và tư vấn phương án nhanh nhất.",
+        ],
+      },
+      {
+        heading: "Nhận xử lý những dòng xe & sự cố lốp nào trên đường?",
+        paragraphs: [
+          "Tiệm trang bị đầy đủ súng bắn ốc hơi, kích thủy lực, bình hơi lưu động và kho mâm – lốp – ruột sẵn tại xưởng để xử lý thực tế nhiều tình huống:",
+        ],
+        bullets: [
+          "Vá xe con, xe du lịch 4–7 chỗ, SUV, xe bán tải bị cán đinh, xì hơi trên đường nhựa hoặc đường rẫy.",
+          "Tháo lắp bằng súng hơi công suất lớn, sửa lốp và thay ruột (Tube Type) cho xe tải nặng, xe ben, xe khách giường nằm và xe đầu kéo container chạy tuyến Quốc lộ 14 qua Đắk Lắk.",
+          "Mở ốc bánh bị kẹt cứng và lắp lốp dự phòng khi tài xế không đủ dụng cụ trên xe.",
+          "Mang lốp mới hoặc lốp cũ còn gai đúng thông số từ tiệm ra thay tận nơi khi lốp trên xe bị nổ hoặc rách hông không thể vá.",
+        ],
+      },
+      {
+        heading: "Cách báo vị trí nhanh tại Buôn Ma Thuột & các huyện Đắk Lắk",
+        paragraphs: [
+          "Khi gọi 0914 146 300 hoặc nhắn Zalo, bạn chỉ cần gửi định vị GPS trên Zalo kèm mốc dễ nhận biết (cột mốc KM trên QL14, bảng tên buôn/xã, cây xăng, khu công nghiệp hoặc ngã ba gần nhất) và đọc dãy số cỡ lốp in trên hông vỏ xe. Anh Bảy sẽ báo rõ thời gian di chuyển dự kiến cùng chi phí trước khi lên đường.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Xe bị xẹp lốp ở Buôn Ma Thuột (Buôn Mê Thuột) gọi Anh Bảy có tới không?",
+        answer:
+          "Có hỗ trợ, đặc biệt nhanh ở khu vực cửa ngõ phía Bắc Buôn Ma Thuột, KCN Tân An, đường tránh BMT và trục QL14 nối về Cuôr Đăng. Với các điểm sâu trong nội thành hoặc hướng khác, bạn gọi 0914 146 300 để Anh Bảy báo thời gian di chuyển thực tế.",
+      },
+      {
+        question: "Xe tải nặng, xe ben hay xe đầu kéo container bị bể lốp trên QL14 qua Đắk Lắk có làm lưu động không?",
+        answer:
+          "Có. Cơ sở Anh Bảy nhận sửa tất cả các loại xe từ xe nhỏ đến xe lớn như xe tải thùng, xe ben, xe khách và đầu kéo container, có súng hơi công suất lớn và xe chở máy nén khí tới tận nơi.",
+      },
+      {
+        question: "Nếu vỏ xe bị rách to không vá được giữa đường thì sao?",
+        answer:
+          "Bạn chụp dãy thông số cỡ lốp gửi qua Zalo 0914 146 300. Nếu tại tiệm đang sẵn cỡ lốp mới hoặc lốp cũ còn gai phù hợp, Anh Bảy có thể mang theo ra thay tận nơi để xe tiếp tục hành trình.",
+      },
+    ],
   },
 } satisfies Record<string, PageContent>;
