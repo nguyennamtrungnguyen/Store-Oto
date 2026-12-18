@@ -3,7 +3,6 @@ import { hero, images, siteConfig } from "@/data/siteConfig";
 import { ZaloIcon } from "@/components/icons/BrandIcons";
 import { CopyPhoneButton } from "@/components/contact/CopyPhoneButton";
 import { HeroSlider } from "@/components/sections/HeroSlider";
-import { MarqueeStrip } from "@/components/sections/MarqueeStrip";
 import { Picture } from "@/components/ui/Picture";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -110,8 +109,6 @@ export function HeroSection() {
           </Reveal>
         </div>
       </section>
-
-      <MarqueeStrip />
     </>
   );
 }

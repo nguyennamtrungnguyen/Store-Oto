@@ -227,9 +227,12 @@ export const siteConfig = {
     lat: LAT,
     lng: LNG,
     placeId: "ChIJi8DrQQD7cTERnfaDU89FQ3c",
-    /** Đường dẫn nhúng trực tiếp đúng địa điểm "Mâm lốp ô tô Anh Bảy" trên Google Maps */
+    /** Bản đồ đường đi 2D nhúng trực tiếp đúng địa điểm "Mâm lốp ô tô Anh Bảy" */
     embedPlaceUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.87!2d108.1832176!3d12.7654304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3171fb0041ebc08b%3A0x774345cf5383f69d!2zTcOibSBs4buRcCDDtCB0w7QgQW5oIELhuqN5!5e0!3m2!1svi!2svn!4v1734440000000!5m2!1svi!2svn",
+    /** Bản đồ Vệ tinh thực tế (!5e1, phóng cận cảnh 650m thấy rõ mái tiệm, sân & cây xăng kế bên) */
+    embedSatelliteUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d650!2d108.1832176!3d12.7654304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3171fb0041ebc08b%3A0x774345cf5383f69d!2zTcOibSBs4buRcCDDtCB0w7QgQW5oIELhuqN5!5e1!3m2!1svi!2svn!4v1734440000000!5m2!1svi!2svn",
   },
 
   /**
@@ -253,6 +256,9 @@ export const siteConfig = {
     directions: `https://www.google.com/maps/dir/?api=1&destination=${LAT},${LNG}`,
     mapsPlace:
       "https://www.google.com/maps/place/M%C3%A2m+l%E1%BB%91p+%C3%B4+t%C3%B4+Anh+B%E1%BA%A3y/@12.7654304,108.1832176,17z/data=!3m1!4b1!4m6!3m5!1s0x3171fb0041ebc08b:0x774345cf5383f69d!8m2!3d12.7654304!4d108.1832176!16s%2Fg%2F11ntfjx95n?hl=vi",
+    /** Mở thẳng chế độ Vệ tinh Earth 3D nghiêng góc 45 độ nhìn vào mặt tiền tiệm trên Google Maps */
+    maps3d:
+      "https://www.google.com/maps/place/M%C3%A2m+l%E1%BB%91p+%C3%B4+t%C3%B4+Anh+B%E1%BA%A3y/@12.7645,108.1832176,160a,35y,0h,45t/data=!3m1!1e3!4m6!3m5!1s0x3171fb0041ebc08b:0x774345cf5383f69d!8m2!3d12.7654304!4d108.1832176!16s%2Fg%2F11ntfjx95n?hl=vi",
   },
 
   /** Khu vực phục vụ – chỉ mô tả địa danh, không cam kết bán kính hay thời gian */

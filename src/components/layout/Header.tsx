@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { navItems, siteConfig } from "@/data/siteConfig";
 import { LogoMark, ZaloIcon } from "@/components/icons/BrandIcons";
 import { CopyPhoneButton } from "@/components/contact/CopyPhoneButton";
+import { MarqueeStrip } from "@/components/sections/MarqueeStrip";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
@@ -37,15 +38,19 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-50">
-        {/* Tách lớp kính mờ sáng riêng để không bẫy position:fixed trên di động */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 border-b transition-all duration-200 ${
-            scrolled || open
-              ? "border-ink-200/90 bg-white/92 shadow-[0_4px_20px_-4px_rgb(15_23_42/0.06)] backdrop-blur-xl"
-              : "border-ink-200/60 bg-white/80 backdrop-blur-md"
-          }`}
-        />
+        {/* Dải chữ chạy tự động nằm ngay phía trên thanh Header */}
+        <MarqueeStrip />
+
+        <div className="relative">
+          {/* Tách lớp kính mờ sáng riêng để không bẫy position:fixed trên di động */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 border-b transition-all duration-200 ${
+              scrolled || open
+                ? "border-ink-200/90 bg-white/94 shadow-[0_4px_20px_-4px_rgb(15_23_42/0.06)] backdrop-blur-xl"
+                : "border-ink-200/60 bg-white/85 backdrop-blur-md"
+            }`}
+          />
 
         <a
           href="#noi-dung"
@@ -124,6 +129,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        </div>
       </header>
 
       {/* Ngăn kéo Menu di động sáng hiện đại */}
@@ -135,7 +141,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-ink-200 bg-white/98 pb-28 backdrop-blur-xl lg:top-20 xl:hidden"
+            className="fixed inset-x-0 bottom-0 top-24 z-50 overflow-y-auto border-t border-ink-200 bg-white/98 pb-28 backdrop-blur-xl sm:top-25 lg:top-29 xl:hidden"
           >
             <nav aria-label="Menu di động" className="container-page py-5">
               <ul className="space-y-2">
